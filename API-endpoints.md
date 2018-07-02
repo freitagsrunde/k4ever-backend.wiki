@@ -2,7 +2,7 @@
 `/products/`  
 returns a list of all products
 ```
-{[
+[
   {
     "id": 1,
     "name": "Mio Mate",
@@ -12,7 +12,7 @@ returns a list of all products
     "barcode": "53987543849234",
     "typeid": [1,2],
   },
-]}
+]
 ```
 
 `/product/$id/`  
@@ -35,17 +35,19 @@ returns the preview image for the product with id $id
 `/users/`
 returns a list of all user accounts present on the system
 ```
-{[
+[
   {
     "id": 1,
-    "name": "markus",
+    "user_name": "markus",
+    "display_name": "Markus Ressel",
   },
   {
     "id": 2,
-    "name": "max",
+    "user_name": "max",
+    "display_name": "Max Rosin",
   },
   ...
-]}
+]
 ```
 
 `/user/$id/`  
@@ -53,7 +55,8 @@ returns a single user account with the id $id
 ```
 {
   "id": 1,
-  "name": "markus",
+  "user_name": "markus",
+  "display_name": "Markus Ressel",
 }
 ```
 
@@ -63,19 +66,19 @@ returns the profile image of the user with id $id
 `/user/$id/balance_history/`  
 returns the balance history of the user with id $id
 ```
-{[
+[
   {
     "id": 1,
     "amount": "-5",
     "date": "2012-04-23T18:25:43.511Z",
   },
-]}
+]
 ```
 
 `/user/$id/purchase_history/`  
 returns a list of all purchase history items of the user with id $id
 ```
-{[
+[
   {
     "id": 1,
     "products": [
@@ -95,11 +98,19 @@ returns a list of all purchase history items of the user with id $id
     "date": "2012-04-23T18:25:43.511Z",
   },
   ...
-]}
+]
 ```
 
 `/account/`  
 returns information about the account of the currently logged in user
+```
+{
+  "id": 1,
+  "display_name": "Markus Ressel",
+  "user_name": "markus",
+  "balance": "10.80",
+}
+```
 
 `/account/profileimage/`  
 returns the profile image of the currently logged in user
