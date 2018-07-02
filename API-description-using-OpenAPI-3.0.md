@@ -56,8 +56,8 @@ paths:
                 $ref: "#/components/schemas/Error"
   /user/{userId}:
     get:
-      summary: Info for a specific pet
-      operationId: showPetById
+      summary: Info for a specific user
+      operationId: showUserById
       tags:
         - users
       parameters:
@@ -83,7 +83,7 @@ paths:
                 
   /user/{userId}/balance_history/:
     get:
-      summary: list of balance history items fpr the specified user
+      summary: list of balance history items for the specified user
       operationId: showBalanceHistoryByUserId
       tags:
         - users
@@ -122,7 +122,7 @@ paths:
                 
   /user/{userId}/purchase_history/:
     get:
-      summary: list of balance history items fpr the specified user
+      summary: list of purchase history items for the specified user
       operationId: showPurchaseHistoryByUserId
       tags:
         - users
@@ -161,7 +161,7 @@ paths:
                 
   /products/:
     get:
-      summary:  list of all products currently present on the system
+      summary:  list of all products
       operationId: listProducts
       tags:
         - products
@@ -294,6 +294,7 @@ components:
         - deposit
         - barcode
         - typeid
+        - archived
       properties:
         id:
           type: integer
@@ -315,6 +316,8 @@ components:
           type: array
           items:
             type: integer
+        archived:
+          type: boolean
             
     Products:
       type: array
@@ -332,5 +335,4 @@ components:
           format: int32
         message:
           type: string
-
 ```
