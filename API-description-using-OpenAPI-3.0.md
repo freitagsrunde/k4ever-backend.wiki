@@ -381,6 +381,7 @@ components:
         - id
         - user_name
         - display_name
+        - permissions
       properties:
         id:
           description: "A unique identifier for this user"
@@ -391,6 +392,28 @@ components:
           type: string
         display_name:
           description: "The name of this user displayed for other users"
+          type: string
+        roles:
+          description: "A list of this user's permissions"
+          type: array
+          items:
+            $ref: "#/components/schemas/Permission"
+            
+    Permission:
+      required:
+        - id
+        - name
+        - description
+      properties:
+        id:
+          description: "A unique identifier for this pemission"
+          type: integer
+          format: int64
+        name:
+          description: "The name of this permission"
+          type: string
+        description:
+          description: "A short description of what the permission allows a user to do"
           type: string
           
     Users:
