@@ -381,7 +381,6 @@ components:
         - id
         - user_name
         - display_name
-        - permissions
       properties:
         id:
           description: "A unique identifier for this user"
@@ -393,7 +392,11 @@ components:
         display_name:
           description: "The name of this user displayed for other users"
           type: string
-        roles:
+        balance:
+          description: "The current balance of this user"
+          type: number
+          format: double
+        permissions:
           description: "A list of this user's permissions"
           type: array
           items:
